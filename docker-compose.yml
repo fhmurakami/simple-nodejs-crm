@@ -1,0 +1,25 @@
+services:
+  web:
+    # user: "${UID}:${GID}"
+    image: node:24-alpine
+    working_dir: /app/crm/
+    volumes:
+      - ./:/app
+    ports:
+      - "3000:3000"
+    command: >
+      sh -c "if [ ! -d node_modules ]; then npm install; fi && npm start"
+    environment:
+      - DATABASE_URL=mongodb://db:27017/CRMdb
+    depends_on:
+      - db
+
+  db:
+    image: mongo:8.2.3
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
